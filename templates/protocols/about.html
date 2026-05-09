@@ -1,0 +1,42 @@
+{% extends 'base.html' %}
+{% block title %}About - TCP/IP Reference{% endblock %}
+
+{% block content %}
+
+<div class="max-w-3xl mx-auto">
+    <h1 class="text-3xl font-bold text-gray-800 mb-6">About This Project</h1>
+    <div class="bg-white rounded-lg shadow-md p-8 space-y-6">
+        <p class="text-gray-700 leading-relaxed">
+            The <strong>TCP/IP Protocol Reference System</strong> is a web application designed to provide comprehensive information about the protocols of the TCP/IP stack. It serves as an educational resource for students, network engineers, and anyone interested in understanding how computer networks communicate. </p>
+        <h2 class="text-xl font-bold text-gray-800">What is TCP/IP?</h2>
+        <p class="text-gray-700 leading-relaxed"> TCP/IP (Transmission Control Protocol / Internet Protocol) is the fundamental communication protocol suite of the Internet. It defines how data is packaged, addressed, transmitted, routed, and received between computers across networks. </p>
+        <h2 class="text-xl font-bold text-gray-800">Features</h2>
+        <ul class="list-disc list-inside text-gray-700 space-y-2">
+            <li>Browse all protocols organized by TCP/IP layers</li>
+            <li>Filter protocols by layer (Application, Transport, Internet, Network Access)</li>
+            <li>View detailed information: description, how it works, examples</li>
+            <li>See relationships between different protocols</li>
+            <li>Full-text search across protocol names and descriptions</li> </ul>
+        <h2 class="text-xl font-bold text-gray-800">Technology Stack</h2>
+        <div class="grid grid-cols-3 gap-4 text-center">
+            <div class="bg-blue-50 rounded-lg p-4">
+                <div class="font-bold text-blue-800">Django</div>
+                <div class="text-sm text-gray-500">Python backend</div> </div>
+            <div class="bg-green-50 rounded-lg p-4">
+                <div class="font-bold text-green-800">SQLite</div>
+                <div class="text-sm text-gray-500">Database</div> </div>
+            <div class="bg-purple-50 rounded-lg p-4">
+                <div class="font-bold text-purple-800">Tailwind CSS</div>
+                <div class="text-sm text-gray-500">Frontend styling</div>
+            </div>
+        </div>
+    </div>
+     <div class="bg-white rounded-xl shadow-md p-8">
+        <h2 class="text-2xl font-semibold text-gray-800 mb-4">Developed by</h2>
+        <div class="border-l-4 border-blue-900 pl-6 py-4">
+            <p class="text-xl font-bold text-gray-900">Yotemema Josaphat Ramazani</p>
+            <p class="text-gray-500 mt-1">Student — Group 10701124</p>
+        </div>
+    </div>
+</div>
+{% endblock %}

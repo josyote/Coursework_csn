@@ -1,0 +1,48 @@
+{% extends 'base.html' %}
+{% block title %}Protocols - TCP/IP Reference{% endblock %}
+
+{% block content %}
+
+<h1 class="text-3xl font-bold text-gray-800 mb-6">All Protocols</h1>
+
+<!-- Layer filter buttons -->
+<div class="flex flex-wrap gap-2 mb-8">
+    <a href="{% url 'protocols:protocol_list' %}"
+       class="px-4 py-2 rounded-lg text-sm font-semibold transition
+       {% if not selected_layer %}bg-blue-900 text-white{% else %}bg-gray-200 text-gray-700 hover:bg-gray-300{% endif %}">
+        All
+    </a>
+    {% for layer in layers %}
+    <a href="{% url 'protocols:protocol_list' %}?layer={{ layer.id }}"
+       class="px-4 py-2 rounded-lg text-sm font-semibold transition
+       {% if selected_layer == layer.id %}bg-blue-900 text-white{% else %}bg-gray-200 text-gray-700 hover:bg-gray-300{% endif %}">
+        {{ layer.name }}
+    </a>
+    {% endfor %}
+</div>
+
+<!-- Protocol list -->
+{% if protocols %}
+<div class="grid grid-cols-1 gap-4">
+    {% for protocol in protocols %}
+    <a href="{% url 'protocols:protocol_detail' protocol.id %}"
+       class="bg-white rounded-lg shadow p-5 hover:shadow-md hover:bg-blue-50 transition flex items-center justify-between">
+        <div>
+            <span class="text-xl font-bold text-gray-800">{{ protocol.name }}</span>
+            <span class="text-gray-500 ml-3">{{ protocol.full_name }}</span>
+            <p class="text-gray-600 text-sm mt-1">{{ protocol.description|truncatewords:15 }}</p>
+        </div>
+        <div class="text-right text-sm">
+            <div class="font-semibold text-blue-700">{{ protocol.layer.name }}</div>
+            {% if protocol.port %}
+            <div class="text-gray-400 mt-1">Port {{ protocol.port }}</div>
+            {% endif %}
+        </div>
+    </a>
+    {% endfor %}
+</div>
+{% else %}
+<p class="text-gray-500 text-center py-12">No protocols found.</p>
+{% endif %}
+
+{% endblock %}

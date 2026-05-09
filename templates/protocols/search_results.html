@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+{% block title %}Search - TCP/IP Reference{% endblock %}
+
+{% block content %}
+
+<h1 class="text-3xl font-bold text-gray-800 mb-6">Search Results</h1>
+
+{% if query %}
+<p class="text-gray-600 mb-6">
+    {% if results %}
+        {{ results|length }} result(s) for "<strong>{{ query }}</strong>"
+    {% else %}
+        No results found for "<strong>{{ query }}</strong>"
+    {% endif %}
+</p>
+{% endif %}
+
+{% if results %}
+<div class="grid grid-cols-1 gap-4">
+    {% for protocol in results %}
+    <a href="{% url 'protocols:protocol_detail' protocol.id %}"
+       class="bg-white rounded-lg shadow p-5 hover:shadow-md hover:bg-blue-50 transition flex items-center justify-between">
+        <div>
+            <span class="text-xl font-bold text-gray-800">{{ protocol.name }}</span>
+            <span class="text-gray-500 ml-3">{{ protocol.full_name }}</span>
+            <p class="text-gray-600 text-sm mt-1">{{ protocol.description|truncatewords:15 }}</p>
+        </div>
+        <div class="text-right text-sm">
+            <div class="font-semibold text-blue-700">{{ protocol.layer.name }}</div>
+        </div>
+    </a>
+    {% endfor %}
+</div>
+{% elif query %}
+<p class="text-center text-gray-400 py-12">
+    Try searching for: HTTP, TCP, IP, DNS, FTP, UDP...
+</p>
+{% endif %}
+
+{% endblock %}

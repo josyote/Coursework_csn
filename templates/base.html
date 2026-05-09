@@ -1,0 +1,57 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}TCP/IP Protocol Reference{% endblock %}</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body class="bg-gray-50 text-gray-800 min-h-screen flex flex-col">
+
+    <!-- Navigation -->
+    <nav class="bg-blue-900 text-white shadow-lg">
+        <div class="max-w-6xl mx-auto px-4">
+            <div class="flex justify-between items-center h-16">
+                <a href="{% url 'protocols:home' %}" class="text-xl font-bold">
+                    <i class="fas fa-wifi"></i> TCP/IP Reference
+                </a>
+                <div class="flex items-center space-x-6">
+                    <a href="{% url 'protocols:home' %}" class="hover:text-blue-200 transition">Home</a>
+                    <a href="{% url 'protocols:protocol_list' %}" class="hover:text-blue-200 transition">Protocols</a>
+                    <a href="{% url 'protocols:about' %}" class="hover:text-blue-200 transition">About</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Search bar -->
+    <div class="bg-blue-800 py-3">
+        <div class="max-w-6xl mx-auto px-4">
+            <form action="{% url 'protocols:search' %}" method="GET" class="flex">
+                <input type="text" name="q" placeholder="Search a protocol (HTTP, TCP, IP...)"
+                       class="flex-1 px-4 py-2 rounded-l-lg text-gray-800 focus:outline-none"
+                       value="{{ query|default:'' }}">
+                <button type="submit" class="bg-yellow-400 text-gray-800 px-6 py-2 rounded-r-lg font-semibold hover:bg-yellow-300 transition">
+                    Search
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Content -->
+    <main class="flex-1 max-w-6xl mx-auto px-4 py-8 w-full">
+        {% block content %}{% endblock %}
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-gray-300 py-6">
+        <div class="max-w-6xl mx-auto px-4 text-center text-sm">
+            <p>TCP/IP Protocol Reference System &copy; josyote{% now "Y" %}</p>
+            <p class="mt-1">Built with Django &bull; SQLite &bull; Tailwind CSS</p>
+        </div>
+    </footer>
+
+</body>
+</html>
